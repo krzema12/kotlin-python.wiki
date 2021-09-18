@@ -2,7 +2,7 @@ For such code:
 
 ```kotlin
 fun box(): String {
-    val list1 = ArrayList<Int>()
+    val list = ArrayList<Int>()
     return "OK"
 }
 
