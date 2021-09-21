@@ -111,3 +111,58 @@ Lorem ipsuLorem ipsuLorem ipsu
 ```
 
 The task now is to design a corresponding Python code to which this Kotlin code could be translated.
+
+Right now  the compiler produces such Python:
+
+```python
+def DummyText_init__Init_(text, length, _this):
+    DummyText.__init__(self, kotlin_String(INVOKE(substring(text), 0, length)))
+    return _this
+
+def DummyText_init__Create_(text, length):
+    return DummyText_init__Init_(text, length, Object_create())
+
+def DummyText_init__Init__0(length, repeat, _this):
+    DummyText.__init__(self, repeat_0(kotlin_String(INVOKE(substring('Lorem ipsum dolor sit amet'), 0, length)), repeat))
+    return _this
+
+def DummyText_init__Create__0(length, repeat):
+    return DummyText_init__Init__0(length, repeat, Object_create())
+
+def DummyText_init__Init__1(length, repeat, _mask0, _marker, _this):
+    if not (_mask0 & 2 == 0):
+        repeat = 1
+    
+    DummyText_init__Init__0(length, repeat, _this)
+    return _this
+
+def DummyText_init__Create__1(length, repeat, _mask0, _marker):
+    return DummyText_init__Init__1(length, repeat, _mask0, _marker, Object_create())
+
+class DummyText(Any):
+    def __init__(self, text):
+        self.text = text
+    
+    def _get_text__0_k_(self):
+        return self.text
+    
+    def equals(self, other):
+        pass
+    
+    def hashCode(self):
+        pass
+    
+    def toString(self):
+        pass
+    
+# ...
+
+    dummyText1 = DummyText('Hello world!')
+    println(dummyText1.text)
+    dummyText2 = DummyText_init__Create_('Hello world too long!', 5)
+    println(dummyText2.text)
+    dummyText3 = DummyText_init__Create__1(10, 0, 2, None)
+    println(dummyText3.text)
+    dummyText4 = DummyText_init__Create__0(10, 3)
+    println(dummyText4.text)
+```
