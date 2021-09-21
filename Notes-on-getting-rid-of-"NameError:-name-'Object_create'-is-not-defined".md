@@ -166,3 +166,55 @@ class DummyText(Any):
     dummyText4 = DummyText_init__Create__0(10, 3)
     println(dummyText4.text)
 ```
+
+This works instead:
+
+```python
+def DummyText_init__Init_(text, length):                                
+    return DummyText(text[0:length])                                    
+                                                                        
+def DummyText_init__Create_(text, length):                              
+    return DummyText_init__Init_(text, length)                          
+                                                                        
+def DummyText_init__Init__0(length, repeat):                            
+    return DummyText('Lorem ipsum dolor sit amet'[0:length]*repeat)     
+                                                                        
+def DummyText_init__Create__0(length, repeat):                          
+    return DummyText_init__Init__0(length, repeat)                      
+                                                                        
+def DummyText_init__Init__1(length, repeat, _mask0, _marker):           
+    if not (_mask0 & 2 == 0):                                           
+        repeat = 1                                                      
+                                                                        
+    return DummyText_init__Init__0(length, repeat)                      
+                                                                        
+def DummyText_init__Create__1(length, repeat, _mask0, _marker):         
+    return DummyText_init__Init__1(length, repeat, _mask0, _marker)     
+                                                                        
+class DummyText(Any):                                                   
+    def __init__(self, text):                                           
+        self.text = text                                                
+                                                                        
+    def _get_text__0_k_(self):                                          
+        return self.text                                                
+                                                                        
+    def equals(self, other):                                            
+        pass                                                            
+                                                                        
+    def hashCode(self):                                                 
+        pass                                                            
+                                                                        
+    def toString(self):                                                 
+        pass                                                            
+                                                                        
+# ...
+                                                      
+    dummyText1 = DummyText('Hello world!')                              
+    print(dummyText1.text)                                              
+    dummyText2 = DummyText_init__Create_('Hello world too long!', 5)    
+    print(dummyText2.text)                                              
+    dummyText3 = DummyText_init__Create__1(10, 0, 2, None)              
+    print(dummyText3.text)                                              
+    dummyText4 = DummyText_init__Create__0(10, 3)                       
+    print(dummyText4.text)                                              
+```
