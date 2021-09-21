@@ -1,3 +1,5 @@
+# Iteration 1
+
 For such code:
 
 ```kotlin
@@ -73,6 +75,8 @@ with these steps:
 * in function, if `self` is not known, remove it from any calls
 * `kotlin_Array_kotlin_Any__(js('[]'))` should be replaced with just `[]`
 * replace alls of `ArrayList.__init__([])` with just `ArrayList([])`
+
+# Iteration 2
 
 See this lowering - it needs to be adjusted: https://github.com/krzema12/kotlin-python/blob/python-backend/compiler/ir/backend.py/src/org/jetbrains/kotlin/ir/backend/py/lower/SecondaryCtorLowering.kt
 
@@ -167,7 +171,7 @@ class DummyText(Any):
     println(dummyText4.text)
 ```
 
-This works instead:
+where this could be generated instead (don't pay attention to logic inside constructors - I just made it work for demo purposes; focus on function signatures):
 
 ```python
 def DummyText_init__Init_(text, length):                                
