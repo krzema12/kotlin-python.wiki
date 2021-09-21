@@ -75,3 +75,39 @@ with these steps:
 * replace alls of `ArrayList.__init__([])` with just `ArrayList([])`
 
 See this lowering - it needs to be adjusted: https://github.com/krzema12/kotlin-python/blob/python-backend/compiler/ir/backend.py/src/org/jetbrains/kotlin/ir/backend/py/lower/SecondaryCtorLowering.kt
+
+The problem boils down to translating class constructors. Let's assume such Kotlin code:
+
+```kotlin
+class DummyText(val text: String) {
+    constructor(text: String, length: Int):
+        this(text.substring(0, length)) {}
+    constructor(length: Int, repeat: Int = 1):
+        this("Lorem ipsum dolor sit amet".substring(0, length).repeat(repeat))
+}
+
+fun main() {
+    val dummyText1 = DummyText("Hello world!")
+    println(dummyText1.text)
+    
+    val dummyText2 = DummyText("Hello world too long!", 5)
+    println(dummyText2.text)
+    
+    val dummyText3 = DummyText(10)
+    println(dummyText3.text)
+    
+    val dummyText4 = DummyText(10, 3)
+    println(dummyText4.text)
+}
+```
+
+which produces such output:
+
+```
+Hello world!
+Hello
+Lorem ipsu
+Lorem ipsuLorem ipsuLorem ipsu
+```
+
+The task now is to design a corresponding Python code to which this Kotlin code could be translated.
