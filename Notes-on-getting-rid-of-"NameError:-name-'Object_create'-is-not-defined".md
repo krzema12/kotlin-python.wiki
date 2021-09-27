@@ -222,3 +222,5 @@ class DummyText(Any):
     dummyText4 = DummyText_init__Create__0(10, 3)                       
     print(dummyText4.text)                                              
 ```
+
+Working on it here: https://github.com/krzema12/kotlin-python/pull/37
