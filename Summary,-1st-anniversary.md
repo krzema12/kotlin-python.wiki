@@ -12,7 +12,7 @@ TODO:
 - box tests status, change over time
 - show e2e tests, high-level what works
 
-# Development cycle
+# Development workflow
 
 - show DEVELOPMENT.md
 
