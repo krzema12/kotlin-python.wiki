@@ -8,6 +8,8 @@ First and foremost, I'm happy to share that [Sergei "SerVB" Bulgakov](https://gi
 
 Does it work good enough to be usable? Well, we're not there yet.
 
+![Box tests history](https://raw.githubusercontent.com/krzema12/kotlin-python/python-backend/python/experiments/git-history-plot.svg)
+
 TODO:
 - box tests status, change over time
 - show e2e tests, high-level what works
