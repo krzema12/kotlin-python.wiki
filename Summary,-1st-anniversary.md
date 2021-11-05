@@ -6,13 +6,11 @@ First and foremost, I'm happy to share that [Sergei "SerVB" Bulgakov](https://gi
 
 # Progress
 
-Does it work good enough to be usable? Well, we're not there yet.
+Does it work good enough to be usable? Well, we're not there yet. However the progress we're making is systematic and looks promising. As our main metric how far we are, we assume the number of passing platform-agnostic box tests. Box tests are simply end-to-end tests of the compiler, taking a sample Kotlin code that does something and is expected to return `"OK"`. Here's a visualization made from the project's git history, updated dynamically so reading this post a year after publishing will show even greater progress:
 
 ![Box tests history](https://raw.githubusercontent.com/krzema12/kotlin-python/python-backend/python/experiments/git-history-plot.svg)
 
-TODO:
-- box tests status, change over time
-- show e2e tests, high-level what works
+"The plot looks nice, but what's possible in Kotlin Python already?", you may ask. Basic language features are implemented, but the standard library is almost unusable yet. See our custom end-to-end tests to learn more: [link]
 
 # Development workflow
 
