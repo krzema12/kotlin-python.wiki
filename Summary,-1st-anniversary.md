@@ -16,6 +16,12 @@ It's updated dynamically so reading this post a year after publishing will show 
 
 Basic language features are implemented, but the standard library is almost unusable yet. Here are examples of what's already possible:
 
+...
+
+To give you a clue what's not working yet and why:
+
+...
+
 See our custom end-to-end tests to learn more: [link]
 
 # Development workflow
