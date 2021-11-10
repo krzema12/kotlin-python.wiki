@@ -10,7 +10,7 @@ Does it work good enough to be usable? Well, we're not there yet. However the pr
 
 ![Box tests history](https://raw.githubusercontent.com/krzema12/kotlin-python/python-backend/python/experiments/git-history-plot.svg)
 
-It's updated dynamically so reading this post a year after publishing will show even greater progress.
+To see updated plot, CLICK HERE.
 
 # Talk is cheap, show me the code
 
