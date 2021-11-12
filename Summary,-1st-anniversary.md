@@ -8,9 +8,9 @@ First and foremost, I'm happy to share that [Sergei "SerVB" Bulgakov](https://gi
 
 Does it work good enough to be usable? Well, we're not there yet. However the progress we're making is systematic and looks promising. As our main metric how far we are, we assume the number of passing platform-agnostic box tests. Box tests are simply end-to-end tests of the compiler, taking a sample Kotlin code that does something and is expected to return `"OK"`. Here's a visualization made from the project's git history:
 
-![Box tests history](https://raw.githubusercontent.com/krzema12/kotlin-python/python-backend/python/experiments/git-history-plot.svg)
+![Box tests history](https://raw.githubusercontent.com/krzema12/kotlin-python/c5b5adfd56d2428fe94f4a2ff0fdcc1e0ecbe834/python/experiments/git-history-plot.svg)
 
-To see updated plot, CLICK HERE.
+To see the current plot, [click here](https://raw.githubusercontent.com/krzema12/kotlin-python/python-backend/python/experiments/git-history-plot.svg).
 
 # Talk is cheap, show me the code
 
@@ -26,10 +26,16 @@ See our custom end-to-end tests to learn more: [link]
 
 # Development workflow
 
-- show DEVELOPMENT.md
+Each commit is checked with CI and tested against the box tests. You may ask: how come the test come up green if the backend is not yet ready? Well, we allow the tests to fail and still have green overall CI result, but in return we maintain [a file with a list of failed tests](https://github.com/krzema12/kotlin-python/blob/python-backend/python/experiments/failed-tests.txt) together with [a file with more details about test results](https://github.com/krzema12/kotlin-python/blob/python-backend/python/experiments/box-tests-report.tsv). It does add some complexity to the PRs, but thanks to this we can manage regressions. A typical contribution that covers new features isn't checked "if the tests still pass" or "do the new tests pass" because we don't add new box tests, but instead: "are there some box tests that failed before this change and don't fail after".
+
+To make this whole ceremony of managing extra files painless, we have [such Kotlin script](https://github.com/krzema12/kotlin-python/blob/python-backend/python/experiments/generate-box-tests-reports.main.kts) that generates everything for us, including the above plot.
+
+See [python/README.md#development](https://github.com/krzema12/kotlin-python/blob/python-backend/python/README.md#development) for more details.
 
 # What's next
 
 Well, we are going to push it further bit by bit, hoping that we'll keep the pace. Any help is greatly appreciated - the dev workflow described above makes it pretty simple to contribute. The goal for now is providing unidirectional Kotlin to Python compilation, so you won't be able to consume the generated module from Python yet. You will, however, be able to write simple console apps in platform-agnostic Kotlin, running with the Python runtime.
+
+Any sign of your support and/or interest in this project is a great motivator for us :)
 
 In case of any questions, feel free to reach us at #python or #python-contributors, depending on your will to use or contribute to the project.
