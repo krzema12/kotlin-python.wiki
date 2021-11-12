@@ -8,7 +8,7 @@ First and foremost, I'm happy to share that [Sergei "SerVB" Bulgakov](https://gi
 
 Does it work good enough to be usable? Well, we're not there yet. However the progress we're making is systematic and looks promising. As our main metric how far we are, we assume the number of passing platform-agnostic box tests. Box tests are simply end-to-end tests of the compiler, taking a sample Kotlin code that does something and is expected to return `"OK"`. They are a great help and allow us to develop the new backend in a somehow test-driven way. You can see [example box tests](https://github.com/JetBrains/kotlin/tree/master/compiler/testData/codegen/box) in Kotlin's main repository.
 
-Here's a visualization made from our project's git history:
+Here's a visualization made from our project's git history, as of November 2021:
 
 ![Box tests history](https://raw.githubusercontent.com/krzema12/kotlin-python/c5b5adfd56d2428fe94f4a2ff0fdcc1e0ecbe834/python/experiments/git-history-plot.svg)
 
