@@ -35,6 +35,29 @@ fun numberOfCombinations(n: Int, k: Int): Long = factorial(n) / (factorial(k) * 
 fun sumOverflowDemo(a: Int, b: Int): Int = a + b
 ```
 
+compiled to Python (omitting standard library):
+```python
+def isPowerOfTwo(n):
+    return n & (n - 1).__add__(0x8000_0000).__and__(0xffff_ffff).__sub__(0x8000_0000) == 0
+
+def factorial(n):
+    tmp0_subject = n <= 1
+    if tmp0_subject == True:
+        tmp = 1
+    elif tmp0_subject == False:
+        tmp = n * factorial((n - 1).__add__(0x8000_0000).__and__(0xffff_ffff).__sub__(0x8000_0000))
+    else:
+        noWhenBranchMatchedException()
+    
+    return tmp
+
+def numberOfCombinations(n, k):
+    return (factorial(n) // (factorial(k) * factorial((n - k).__add__(0x8000_0000).__and__(0xffff_ffff).__sub__(0x8000_0000))).__add__(0x8000_0000_0000_0000).__and__(0xffff_ffff_ffff_ffff).__sub__(0x8000_0000_0000_0000)).__add__(0x8000_0000_0000_0000).__and__(0xffff_ffff_ffff_ffff).__sub__(0x8000_0000_0000_0000)
+
+def sumOverflowDemo(a, b):
+    return (a + b).__add__(0x8000_0000).__and__(0xffff_ffff).__sub__(0x8000_0000)
+```
+
 Python consumer:
 ```python
 from compiled import isPowerOfTwo, factorial, numberOfCombinations, sumOverflowDemo
@@ -58,9 +81,7 @@ False
 -11
 ```
 
-To give you a clue what's not working yet and why.
-
-Compiling and executing such Kotlin code:
+To give you a clue what kind of simple things don't work yet and why, compiling and executing such Kotlin code:
 ```kotlin
 fun test(): List<Int> {                                                 
     return listOf(1, 2, 3)                                              
@@ -72,9 +93,11 @@ results in a mysterious
 NameError: name 'kotlin_Any_' is not defined
 ```
 
-It's because `listOf` is a part of the standard library where class hierarchies come into play, and apparently something about the base class `Any` is not yet implemented.
+It's because `listOf` is a part of the standard library where class hierarchies come into play, and apparently something about the base class `Any` is not yet implemented. It's a short, basic function, but actually using complex machinery under the hood.
 
 See [more end-to-end tests](https://github.com/krzema12/kotlin-python/tree/python-backend/python/e2e-tests) and [box tests report](https://github.com/krzema12/kotlin-python/blob/python-backend/python/experiments/box-tests-report.tsv) to learn more.
+
+If you're curious what the standard library compiled to Python looks like so far, see [here](https://github.com/krzema12/kotlin-python/blob/python-backend/python/experiments/out_ir.py).
 
 # Development workflow
 
@@ -84,10 +107,26 @@ To make this whole ceremony of managing extra files painless, we have [such Kotl
 
 See [python/README.md#development](https://github.com/krzema12/kotlin-python/blob/python-backend/python/README.md#development) for more details.
 
+# Can I try it out?
+
+Sure! It's enough to:
+
+* clone the repo
+* run `./gradlew dist`
+* compile your Kotlin file to Python: `dist/kotlinc/bin/kotlinc-py -libraries dist/kotlinc/lib/kotlin-stdlib-js.jar -Xir-produce-js -output compiler_output.py your_kotlin_file.kt`
+* examine `compiler_output.py` and maybe consume it from some Python module
+
+Please be prepared to be disappointed by the lack of basic features. It's still to early to even experiment with it in pet projects.
+
 # What's next
 
 Well, we are going to push it further bit by bit, hoping that we'll keep the pace. Any help is greatly appreciated - the dev workflow described above makes it pretty simple to contribute. The goal for now is providing unidirectional Kotlin to Python compilation, so you won't be able to consume the generated module from Python yet. You will, however, be able to write simple console apps in platform-agnostic Kotlin, running with the Python runtime.
 
+Concrete next steps:
+* create Python-specific implementation of Kotlin's standard library. We now piggy-back on JavaScript's one and it starts to be painful
+* find a simple, real-life platform-agnostic Kotlin library and work towards compiling it for Python
+* work with the authors of [lets-plot](https://github.com/JetBrains/lets-plot). Currently, another solution to to achieve "write in Kotlin, run with Python" is in place
+
 Any sign of your support and/or interest in this project is a great motivator for us :)
 
-In case of any questions, feel free to reach us at [#python](https://kotlinlang.slack.com/archives/C01EY9ZF9B5) or [#python-contributors](https://kotlinlang.slack.com/archives/C0289CS37AS), depending on your will to use or contribute to the project.
+In case of any questions, feel free to reach us at [#python](https://kotlinlang.slack.com/archives/C01EY9ZF9B5) or [#python-contributors](https://kotlinlang.slack.com/archives/C0289CS37AS), depending on your will to use or contribute to the project. 
