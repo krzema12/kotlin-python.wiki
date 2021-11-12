@@ -37,6 +37,8 @@ fun sumOverflowDemo(a: Int, b: Int): Int = a + b
 
 compiled to Python (omitting standard library):
 ```python
+# ... 13300 lines of Kotlin stdlib Python code...
+
 def isPowerOfTwo(n):
     return n & (n - 1).__add__(0x8000_0000).__and__(0xffff_ffff).__sub__(0x8000_0000) == 0
 
