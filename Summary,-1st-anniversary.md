@@ -38,4 +38,4 @@ Well, we are going to push it further bit by bit, hoping that we'll keep the pac
 
 Any sign of your support and/or interest in this project is a great motivator for us :)
 
-In case of any questions, feel free to reach us at #python or #python-contributors, depending on your will to use or contribute to the project.
+In case of any questions, feel free to reach us at [#python](https://kotlinlang.slack.com/archives/C01EY9ZF9B5) or [#python-contributors](https://kotlinlang.slack.com/archives/C0289CS37AS), depending on your will to use or contribute to the project.
