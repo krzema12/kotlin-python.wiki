@@ -118,7 +118,7 @@ Sure! It's enough to:
 * compile your Kotlin file to Python: `dist/kotlinc/bin/kotlinc-py -libraries dist/kotlinc/lib/kotlin-stdlib-js.jar -Xir-produce-js -output compiler_output.py your_kotlin_file.kt`
 * examine `compiler_output.py` and maybe consume it from some Python module
 
-Please be prepared to be disappointed by the lack of basic features. It's still to early to even experiment with it in pet projects.
+Please be prepared to be disappointed by the lack of basic features. It's still too early to even experiment with it in pet projects, but it's fine to check out the project's progress on your own.
 
 # What's next
 
