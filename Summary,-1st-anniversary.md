@@ -14,15 +14,51 @@ To see the current plot, [click here](https://raw.githubusercontent.com/krzema12
 
 # Talk is cheap, show me the code
 
-Basic language features are implemented, but the standard library is almost unusable yet. Here are examples of what's already possible:
+Basic language features are implemented, but the standard library is almost unusable yet. First are examples of what's already possible.
 
-...
+Here's a test that shows that integers can be compiled and work the same as in Kotlin. It also shows basic stuff like calling functions, recursion, `when`, simple boolean logic, and other.
 
-To give you a clue what's not working yet and why:
+Kotlin code:
 
-...
+```kotlin
+fun isPowerOfTwo(n: Short): Boolean = (n.toInt() and (n - 1)) == 0
 
-See our custom end-to-end tests to learn more: [link]
+fun factorial(n: Int): Long = when (n <= 1) {
+    true -> 1
+    false -> n * factorial(n - 1)
+}
+
+fun numberOfCombinations(n: Int, k: Int): Long = factorial(n) / (factorial(k) * factorial(n - k))
+
+fun sumOverflowDemo(a: Int, b: Int): Int = a + b
+```
+
+Python consumer:
+```python
+from compiled import isPowerOfTwo, factorial, numberOfCombinations, sumOverflowDemo
+
+print(isPowerOfTwo(32))
+print(isPowerOfTwo(33))
+
+print(factorial(5))
+
+print(numberOfCombinations(4, 3))
+
+print(sumOverflowDemo(2 ** 31 - 1, 2 ** 31 - 10))
+```
+
+Output:
+```
+True
+False
+120
+4
+-11
+```
+
+To give you a clue what's not working yet and why.
+
+See [more end-to-end tests](https://github.com/krzema12/kotlin-python/tree/python-backend/python/e2e-tests) to learn more.
 
 # Development workflow
 
