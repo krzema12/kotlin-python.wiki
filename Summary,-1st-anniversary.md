@@ -14,7 +14,7 @@ To see the current plot, [click here](https://raw.githubusercontent.com/krzema12
 
 # Talk is cheap, show me the code
 
-Basic language features are implemented, but the standard library is almost unusable yet. First are examples of what's already possible.
+Basic language features are implemented, but the standard library is almost unusable yet.
 
 Here's a test that shows that integers can be compiled and work the same as in Kotlin. It also shows basic stuff like calling functions, recursion, `when`, simple boolean logic, and other.
 
@@ -58,7 +58,21 @@ False
 
 To give you a clue what's not working yet and why.
 
-See [more end-to-end tests](https://github.com/krzema12/kotlin-python/tree/python-backend/python/e2e-tests) to learn more.
+Compiling and executing such Kotlin code:
+```kotlin
+fun test(): List<Int> {                                                 
+    return listOf(1, 2, 3)                                              
+}
+```
+
+results in a mysterious
+```
+NameError: name 'kotlin_Any_' is not defined
+```
+
+It's because `listOf` is a part of the standard library where class hierarchies come into play, and apparently something about the base class `Any` is not yet implemented.
+
+See [more end-to-end tests](https://github.com/krzema12/kotlin-python/tree/python-backend/python/e2e-tests) and [box tests report](https://github.com/krzema12/kotlin-python/blob/python-backend/python/experiments/box-tests-report.tsv) to learn more.
 
 # Development workflow
 
