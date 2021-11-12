@@ -127,8 +127,8 @@ Well, we are going to push it further bit by bit, hoping that we'll keep the pac
 Concrete next steps:
 * create Python-specific implementation of Kotlin's standard library. We now piggy-back on JavaScript's one and it starts to be painful
 * find a simple, real-life platform-agnostic Kotlin library and work towards compiling it for Python
-* work with the authors of [lets-plot](https://github.com/JetBrains/lets-plot). Currently, another solution to to achieve "write in Kotlin, run with Python" is in place
+* if we start dreaming: work with the authors of [lets-plot](https://github.com/JetBrains/lets-plot). Currently, another solution to to achieve "write in Kotlin, run with Python" is in place
 
-Any sign of your support and/or interest in this project is a great motivator for us :)
+Any sign of your support and/or interest in this project is a great motivator for us :) From staring the repo, to [supporting Sergei through his Coindrop thing](https://coindrop.to/servb).
 
 In case of any questions, feel free to reach us at [#python](https://kotlinlang.slack.com/archives/C01EY9ZF9B5) or [#python-contributors](https://kotlinlang.slack.com/archives/C0289CS37AS), depending on your will to use or contribute to the project. 
