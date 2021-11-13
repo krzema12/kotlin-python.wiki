@@ -6,7 +6,7 @@ First and foremost, I'm happy to share that [Sergei "SerVB" Bulgakov](https://gi
 
 # Progress
 
-Does it work good enough to be usable? Well, we're not there yet. However the progress we're making is systematic and looks promising. As our main metric how far we are, we assume the number of passing platform-agnostic box tests. Box tests are simply end-to-end tests of the compiler, taking a sample Kotlin code that does something and is expected to return `"OK"`. They are a great help and allow us to develop the new backend in a somehow test-driven way. You can see [example box tests](https://github.com/JetBrains/kotlin/tree/master/compiler/testData/codegen/box) in Kotlin's main repository.
+Does it work good enough to be usable? Well, we're not there yet. However the progress we're making is systematic and looks promising. As our main metric how far we are, we assume the number of passing platform-agnostic box tests. Box tests (short for black-box tests) are simply end-to-end tests of the compiler, taking a sample Kotlin code that does something and is expected to return `"OK"`. They are a great help and allow us to develop the new backend in a somehow test-driven way. You can see [example box tests](https://github.com/JetBrains/kotlin/tree/master/compiler/testData/codegen/box) in Kotlin's main repository.
 
 Here's a visualization made from our project's git history, as of November 2021:
 
@@ -122,12 +122,12 @@ Please be prepared to be disappointed by the lack of basic features. It's still 
 
 # What's next
 
-Well, we are going to push it further bit by bit, hoping that we'll keep the pace. Any help is greatly appreciated - the dev workflow described above makes it pretty simple to contribute. The goal for now is providing unidirectional Kotlin to Python compilation, so you won't be able to consume the generated module from Python yet. You will, however, be able to write simple console apps in platform-agnostic Kotlin, running with the Python runtime.
+Well, we are going to push it further bit by bit, hoping that we'll keep the pace. Any help is greatly appreciated - the dev workflow described above makes it pretty simple to contribute. The goal for now is providing unidirectional Kotlin to Python compilation. You will be able to write simple console apps in platform-agnostic Kotlin running with the Python runtime, and simple libraries consumable from Python.
 
 Concrete next steps:
 * create Python-specific implementation of Kotlin's standard library. We now piggy-back on JavaScript's one and it starts to be painful
 * find a simple, real-life platform-agnostic Kotlin library and work towards compiling it for Python
-* if we start dreaming: work with the authors of [lets-plot](https://github.com/JetBrains/lets-plot). Currently, another solution to to achieve "write in Kotlin, run with Python" is in place
+* if we start dreaming: work with the authors of [lets-plot](https://github.com/JetBrains/lets-plot). Currently, another solution to achieve "write in Kotlin, run with Python" is in place
 
 Any sign of your support and/or interest in this project is a great motivator for us :)
 
