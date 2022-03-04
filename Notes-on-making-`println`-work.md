@@ -135,3 +135,6 @@ Traceback (most recent call last):
 NameError: name 'kotlin_Int' is not defined
 ```
 
+We may not have this problem once we throw away JS-specific implementation of `println`, it comes from here:
+https://github.com/krzema12/kotlin-python/blob/python-backend/libraries/stdlib/js/src/kotlin/console.kt
+
