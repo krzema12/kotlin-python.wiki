@@ -65,3 +65,56 @@ output = output$init$();
 // ...
 main();
 ```
+
+# Manual changes I did to make things work (not fully yet)
+
+```diff
+$ git diff
+diff --git a/python/e2e-tests/out/compiled.py b/python/e2e-tests/out/compiled.py
+index 5033b4a7e3b..0085c4ff426 100644
+--- a/python/e2e-tests/out/compiled.py
++++ b/python/e2e-tests/out/compiled.py
+@@ -8506,7 +8506,8 @@ class BufferedOutputToConsoleLog_0(BufferedOutput_0):
+         BufferedOutput_0.__init__(self)
+     
+     def print_qi8yb4_k_(self, message):
+-        s = kotlin_String(js('String')(message))
++        print("print")
++        s = message
+         tmp0_nativeLastIndexOf_0 = s
+         i = kotlin_Int(tmp0_nativeLastIndexOf_0.lastIndexOf('\n', 0))
+         if i >= 0:
+@@ -8536,6 +8537,8 @@ class BufferedOutputToConsoleLog_0(BufferedOutput_0):
+         pass
+     
+     def println_qi8yb4_k_(self, message):
++        print("println")
++        self.print_qi8yb4_k_(message)
+         pass
+     
+     def equals(self, other):
+@@ -8588,11 +8591,13 @@ class BufferedOutput_0(BaseOutput):
+     
+ 
+ def println(message):
++    print("In println")
++    print(output)
++    print(output.println_qi8yb4_k_)
+     output.println_qi8yb4_k_(message)
+ 
+ def output_init_():
+-    isNode_2 = kotlin_Boolean(js('typeof process !== \'undefined\' && process.versions && !!process.versions.node'))
+-    return (NodeJsOutput_0(js('process.stdout'))) if (isNode_2) else (BufferedOutputToConsoleLog_0())
++    return BufferedOutputToConsoleLog_0()
+ 
+ def _get_EmptyContinuation_():
+     return EmptyContinuation
+@@ -13551,4 +13556,5 @@ def main():
+     println('Hello world!')
+ 
+ if __name__ == "__main__":
++    output = output_init_()
+     main()
+
+```
+
