@@ -58,8 +58,10 @@ output = None
   }
 ```
 
-'output' is assigned a value at the bottom of the whole file:
+'output' is assigned a value at the bottom of the whole file, but before calling `main`:
 
 ```js
 output = output$init$();
+// ...
+main();
 ```
