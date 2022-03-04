@@ -1,10 +1,12 @@
-Starting point:
+# Code under test
 
 ```kotlin
 fun main() {
     println("Hello world!")
 }
 ```
+
+# Current state of Python backend
 
 Currently getting this error:
 
@@ -37,3 +39,6 @@ def println(message):
 ```
 
 The problem is that the top-level variable `output` is simply not defined.
+
+# Comparison with JS backend
+
