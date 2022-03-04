@@ -30,3 +30,10 @@ if __name__ == "__main__":
 def main():
     println('Hello world!')
 ```
+
+```
+def println(message):
+    output.println_qi8yb4_k_(message)
+```
+
+The problem is that the top-level variable `output` is simply not defined.
