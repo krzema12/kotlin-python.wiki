@@ -28,5 +28,5 @@ if __name__ == "__main__":
 
 ```
 def main():
-    println('This is test output!')
+    println('Hello world!')
 ```
