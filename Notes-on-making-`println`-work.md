@@ -118,3 +118,20 @@ index 5033b4a7e3b..0085c4ff426 100644
 
 ```
 
+Current problem:
+
+```
+Traceback (most recent call last):
+  File "python/e2e-tests/out/compiled.py", line 13560, in <module>
+    main()
+  File "python/e2e-tests/out/compiled.py", line 13556, in main
+    println('Hello world!')
+  File "python/e2e-tests/out/compiled.py", line 8597, in println
+    output.println_qi8yb4_k_(message)
+  File "python/e2e-tests/out/compiled.py", line 8541, in println_qi8yb4_k_
+    self.print_qi8yb4_k_(message)
+  File "python/e2e-tests/out/compiled.py", line 8512, in print_qi8yb4_k_
+    i = kotlin_Int(tmp0_nativeLastIndexOf_0.lastIndexOf('\n', 0))
+NameError: name 'kotlin_Int' is not defined
+```
+
